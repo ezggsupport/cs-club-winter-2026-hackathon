@@ -1,0 +1,20 @@
+{
+  "name": "cs-club-winter-2026-hackathon",
+  "version": "1.0.0",
+  "description": "This project was submitted for the 2026 PHHS Winter Hackathon",
+  "homepage": "https://github.com/ezggsupport/cs-club-winter-2026-hackathon#readme",
+  "bugs": {
+    "url": "https://github.com/ezggsupport/cs-club-winter-2026-hackathon/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ezggsupport/cs-club-winter-2026-hackathon.git"
+  },
+  "license": "Apache-2.0",
+  "author": "CreeperGamingDT",
+  "scripts": {
+    "test": "echo hello",
+    "serve": "npx http-server -p 8080"
+  },
+  "devDependencies": {}
+}

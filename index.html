@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0066ff">
+  <title>Motiva</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app" class="app-shell"></div>
+  <nav class="bottom-nav" aria-label="Primary navigation">
+    <a href="#home" class="nav-item" data-route="home">
+      <span class="nav-icon" aria-hidden="true">⌂</span>
+      <span>Home</span>
+    </a>
+    <a href="#rewards" class="nav-item" data-route="rewards">
+      <span class="nav-icon" aria-hidden="true">★</span>
+      <span>Rewards</span>
+    </a>
+    <a href="#add" class="nav-action" data-route="add" aria-label="Add task">+</a>
+  </nav>
+
+  <dialog id="confirm-dialog">
+    <form method="dialog">
+      <h2 id="dialog-title">Complete task?</h2>
+      <p id="dialog-message"></p>
+      <div class="dialog-actions">
+        <button value="cancel" class="button secondary">Cancel</button>
+        <button id="dialog-confirm" value="confirm" class="button primary">Complete</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="live-region" class="sr-only" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
