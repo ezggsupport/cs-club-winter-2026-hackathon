@@ -33,7 +33,7 @@ const SAMPLE_STRUCTURED_DATA = {
   difficulty: "Medium",
   estimatedMinutes: 45,
   points: 45,
-  motivation: "Life is too short to waste it."
+  motivation: "Life's too short. Don't waste it ."
 };
 
 function read(key, fallback) {
