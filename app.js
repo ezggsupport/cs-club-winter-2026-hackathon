@@ -166,7 +166,9 @@ function renderHome() {
         <p>Spin for a small task and earn more free time.</p>
         <button class="button primary" id="spin-button">Spin for a task</button>
       </section>`;
-    document.getElementById("spin-button").addEventListener("click", showSpin);
+    document.getElementById("spin-button").addEventListener("click", () => {
+      location.hash = "spin";
+    });
     refreshIcons();
     return;
   }
@@ -190,11 +192,17 @@ function renderHome() {
   refreshIcons();
 }
 
-function showSpin() {
+function renderSpin() {
+  setActiveNav("home");
   const randomTask = SPIN_TASKS[Math.floor(Math.random() * SPIN_TASKS.length)];
   const id = crypto.randomUUID();
   document.getElementById("app").innerHTML = `
     ${topBar()}
+    <header class="page-header">
+      <a class="icon-button" href="#home" aria-label="Back to home"><i data-lucide="chevron-left"></i></a>
+      <h1>Spin for a task</h1>
+      <span></span>
+    </header>
     <section class="empty-card">
       <div class="spin-wheel" aria-hidden="true"><i data-lucide="sparkles"></i></div>
       <h1>${escapeHtml(randomTask)}</h1>
@@ -205,7 +213,7 @@ function showSpin() {
       </div>
     </section>`;
 
-  document.getElementById("again-spin").addEventListener("click", showSpin);
+  document.getElementById("again-spin").addEventListener("click", renderSpin);
   document.getElementById("accept-spin").addEventListener("click", () => {
     saveTask({
       id,
@@ -220,7 +228,7 @@ function showSpin() {
       createdAt: new Date().toISOString()
     });
     announce("Task added");
-    location.reload()
+    location.hash = "home";
   });
   refreshIcons();
 }
@@ -443,6 +451,7 @@ function route() {
   else if (hash === "add") renderAdd();
   else if (hash === "tasks") renderTasks();
   else if (hash === "rewards") renderRewards();
+  else if (hash === "spin") renderSpin();
   else if (hash.startsWith("task/")) renderTask(decodeURIComponent(hash.slice(5)));
   else renderHome();
   refreshIcons();
