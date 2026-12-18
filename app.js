@@ -161,7 +161,7 @@ function renderHome() {
       ${topBar()}
       <div class="daily-strip"><span>Daily streak</span><strong>${streak} day${streak === 1 ? "" : "s"}</strong></div>
       <section class="empty-card">
-        <div class="spin-wheel" aria-hidden="true"><i data-lucide="sparkles"></i></div>
+        <div class="spin-wheel" aria-hidden="true"><i data-lucide="gem"></i></div>
         <h1>Your tasks are clear</h1>
         <p>Spin for a small task and earn more free time.</p>
         <button class="button primary" id="spin-button">Spin for a task</button>
@@ -220,7 +220,7 @@ function showSpin() {
       createdAt: new Date().toISOString()
     });
     announce("Task added");
-    location.hash = "home";
+    location.reload()
   });
   refreshIcons();
 }
