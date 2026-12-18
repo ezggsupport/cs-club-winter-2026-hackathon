@@ -119,10 +119,18 @@ function topBar() {
     <header class="topbar">
       <div class="brand">Motiva</div>
       <div class="balances" aria-label="Balances">
-        <div class="balance gold"><span aria-hidden="true">★</span><span id="points-value">${getPoints()}</span></div>
-        <div class="balance blue"><span aria-hidden="true">◷</span><span>${getFreeTime()}m</span></div>
+        <div class="balance gold"><i data-lucide="star" aria-hidden="true"></i><span id="points-value">${getPoints()}</span></div>
+        <div class="balance blue"><i data-lucide="clock" aria-hidden="true"></i><span>${getFreeTime()}m</span></div>
       </div>
     </header>`;
+}
+
+function refreshIcons() {
+  if (window.lucide) {
+    window.lucide.createIcons({
+      attrs: { "stroke-width": 2 }
+    });
+  }
 }
 
 function setActiveNav(route) {
@@ -150,12 +158,13 @@ function renderHome() {
       ${topBar()}
       <div class="daily-strip"><span>Daily streak</span><strong>${streak} day${streak === 1 ? "" : "s"}</strong></div>
       <section class="empty-card">
-        <div class="spin-wheel" aria-hidden="true">★</div>
+        <div class="spin-wheel" aria-hidden="true"><i data-lucide="sparkles"></i></div>
         <h1>Your tasks are clear</h1>
         <p>Spin for a small task and earn more free time.</p>
         <button class="button primary" id="spin-button">Spin for a task</button>
       </section>`;
     document.getElementById("spin-button").addEventListener("click", showSpin);
+    refreshIcons();
     return;
   }
 
@@ -166,15 +175,16 @@ function renderHome() {
       <span class="eyebrow">Up next</span>
       <h1>${escapeHtml(task.title)}</h1>
       <div class="task-meta">
-        <span class="pill ${taskStatus(task) === "Overdue" ? "danger" : ""}">◷ ${taskStatus(task)}</span>
-        <span class="pill">~${task.estimatedMinutes} min</span>
-        <span class="pill points">★ ${task.points} points</span>
+        <span class="pill ${taskStatus(task) === "Overdue" ? "danger" : ""}"><i data-lucide="clock"></i> ${taskStatus(task)}</span>
+        <span class="pill"><i data-lucide="timer"></i> ${task.estimatedMinutes} min</span>
+        <span class="pill points"><i data-lucide="star"></i> ${task.points} points</span>
       </div>
       <div class="card-actions">
         <a class="button primary" href="#task/${encodeURIComponent(task.id)}">Open task</a>
         <a class="button secondary" href="#tasks">View all tasks</a>
       </div>
     </article>`;
+  refreshIcons();
 }
 
 function showSpin() {
@@ -183,7 +193,7 @@ function showSpin() {
   document.getElementById("app").innerHTML = `
     ${topBar()}
     <section class="empty-card">
-      <div class="spin-wheel" aria-hidden="true">★</div>
+      <div class="spin-wheel" aria-hidden="true"><i data-lucide="sparkles"></i></div>
       <h1>${escapeHtml(randomTask)}</h1>
       <p>Small step · 15 minutes · 15 points</p>
       <div class="card-actions" style="width:100%">
@@ -209,6 +219,7 @@ function showSpin() {
     announce("Task added");
     location.hash = "home";
   });
+  refreshIcons();
 }
 
 function renderTask(id) {
@@ -222,7 +233,7 @@ function renderTask(id) {
   document.getElementById("app").innerHTML = `
     ${topBar()}
     <header class="page-header">
-      <a class="icon-button" href="#home" aria-label="Back to home">‹</a>
+      <a class="icon-button" href="#home" aria-label="Back to home"><i data-lucide="chevron-left"></i></a>
       <h1>Task</h1>
       <span></span>
     </header>
@@ -230,7 +241,7 @@ function renderTask(id) {
     <section class="detail-card">
       <h2>${escapeHtml(task.title)}</h2>
       <div class="detail-row"><span>Deadline</span><strong>${taskStatus(task)}</strong></div>
-      <div class="detail-row"><span>Points</span><strong>★ ${task.points}</strong></div>
+      <div class="detail-row"><span>Points</span><strong><i data-lucide="star"></i> ${task.points}</strong></div>
       <div class="detail-row"><span>Difficulty</span><strong>${escapeHtml(task.difficulty)}</strong></div>
       <div class="detail-row"><span>Estimated time</span><strong>${task.estimatedMinutes} minutes</strong></div>
     </section>
@@ -249,6 +260,7 @@ function renderTask(id) {
       () => completeTask(task.id)
     );
   });
+  refreshIcons();
 }
 
 function completeTask(id) {
@@ -291,7 +303,7 @@ function renderAdd() {
   document.getElementById("app").innerHTML = `
     ${topBar()}
     <header class="page-header">
-      <a class="icon-button" href="#home" aria-label="Back to home">‹</a>
+      <a class="icon-button" href="#home" aria-label="Back to home"><i data-lucide="chevron-left"></i></a>
       <h1>New task</h1>
       <span></span>
     </header>
@@ -338,6 +350,7 @@ function renderAdd() {
     announce("Task added");
     location.hash = "home";
   });
+  refreshIcons();
 }
 
 function renderTasks() {
@@ -346,7 +359,7 @@ function renderTasks() {
   document.getElementById("app").innerHTML = `
     ${topBar()}
     <header class="page-header">
-      <a class="icon-button" href="#home" aria-label="Back to home">‹</a>
+      <a class="icon-button" href="#home" aria-label="Back to home"><i data-lucide="chevron-left"></i></a>
       <h1>All tasks</h1>
       <span></span>
     </header>
@@ -354,10 +367,10 @@ function renderTasks() {
       <section class="task-list">
         ${tasks.map(task => `
           <a class="task-list-card ${task.status === "completed" ? "completed" : ""}" href="#task/${encodeURIComponent(task.id)}">
-            <h3>${escapeHtml(task.title)} ${task.status === "completed" ? "✓" : ""}</h3>
+            <h3>${escapeHtml(task.title)} ${task.status === "completed" ? '<i data-lucide="check"></i>' : ""}</h3>
             <div class="task-meta">
-              <span class="pill">${taskStatus(task)}</span>
-              <span class="pill points">★ ${task.points}</span>
+              <span class="pill"><i data-lucide="clock"></i> ${taskStatus(task)}</span>
+              <span class="pill points"><i data-lucide="star"></i> ${task.points}</span>
             </div>
           </a>`).join("")}
       </section>` : `
@@ -366,16 +379,17 @@ function renderTasks() {
         <p>Add a task or spin for one.</p>
         <a class="button primary" href="#add" style="display:grid;place-items:center">Add task</a>
       </section>`}`;
+  refreshIcons();
 }
 
 function renderRewards() {
   setActiveNav("rewards");
   const points = getPoints();
   const rewards = [
-    { name: "15-minute break", cost: 15, icon: "☕", minutes: 15 },
-    { name: "30-minute break", cost: 30, icon: "▶", minutes: 30 },
-    { name: "1-hour break", cost: 60, icon: "☆", minutes: 60 },
-    { name: "2-hour break", cost: 110, icon: "✦", minutes: 120 }
+    { name: "15-minute break", cost: 15, icon: "coffee", minutes: 15 },
+    { name: "30-minute break", cost: 30, icon: "play", minutes: 30 },
+    { name: "1-hour break", cost: 60, icon: "clock", minutes: 60 },
+    { name: "2-hour break", cost: 110, icon: "sparkles", minutes: 120 }
   ];
 
   document.getElementById("app").innerHTML = `
@@ -386,7 +400,7 @@ function renderRewards() {
     <div class="reward-grid">
       ${rewards.map(reward => `
         <article class="reward-card">
-          <div class="reward-icon" aria-hidden="true">${reward.icon}</div>
+          <div class="reward-icon" aria-hidden="true"><i data-lucide="${reward.icon}"></i></div>
           <div>
             <h3>${reward.name}</h3>
             <p>${reward.cost} points</p>
@@ -413,6 +427,7 @@ function renderRewards() {
       );
     });
   });
+  refreshIcons();
 }
 
 function announce(message) {
@@ -429,6 +444,7 @@ function route() {
   else if (hash === "rewards") renderRewards();
   else if (hash.startsWith("task/")) renderTask(decodeURIComponent(hash.slice(5)));
   else renderHome();
+  refreshIcons();
 }
 
 seedData();
