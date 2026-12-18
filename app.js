@@ -53,6 +53,9 @@ function seedData() {
   if (!localStorage.getItem(KEYS.tasks)) {
     write(KEYS.tasks, []);
   }
+  const tasks = getTasks();
+  const pendingTasks = tasks.filter(task => task.status !== "completed");
+  if (pendingTasks.length !== tasks.length) write(KEYS.tasks, pendingTasks);
   if (!localStorage.getItem(KEYS.points)) write(KEYS.points, 25);
   if (!localStorage.getItem(KEYS.freeTime)) write(KEYS.freeTime, 0);
   if (!localStorage.getItem(KEYS.streak)) write(KEYS.streak, 0);
@@ -268,9 +271,7 @@ function completeTask(id) {
   const task = tasks.find(item => item.id === id);
   if (!task || task.status === "completed") return;
 
-  task.status = "completed";
-  task.completedAt = new Date().toISOString();
-  write(KEYS.tasks, tasks);
+  write(KEYS.tasks, tasks.filter(item => item.id !== id));
   write(KEYS.points, getPoints() + task.points);
   announce(`Earned ${task.points} points`);
   location.hash = "home";
