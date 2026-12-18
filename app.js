@@ -120,7 +120,7 @@ function taskStatus(task) {
 function topBar() {
   return `
     <header class="topbar">
-      <div class="brand">Motiva</div>
+      <div class="brand"><img src="favicon.ico" alt="">Motiva</div>
       <div class="balances" aria-label="Balances">
         <div class="balance gold"><i data-lucide="star" aria-hidden="true"></i><span id="points-value">${getPoints()}</span></div>
         <div class="balance blue"><i data-lucide="clock" aria-hidden="true"></i><span>${getFreeTime()}m</span></div>

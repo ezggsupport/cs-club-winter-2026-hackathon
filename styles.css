@@ -50,11 +50,15 @@ button, a { -webkit-tap-highlight-color: transparent; }
 }
 
 .brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   font-size: 25px;
   font-weight: 800;
   color: var(--primary);
   letter-spacing: -1px;
 }
+.brand img { width: 35px; height: 35px; object-fit: contain; }
 
 .balances { display: flex; gap: 14px; }
 
