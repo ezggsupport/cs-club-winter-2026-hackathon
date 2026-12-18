@@ -14,6 +14,14 @@
 
 * { box-sizing: border-box; }
 
+svg.lucide {
+  display: inline-block;
+  flex: 0 0 auto;
+  vertical-align: middle;
+  stroke: currentColor;
+  fill: none;
+}
+
 body {
   margin: 0;
   background: var(--background);
@@ -203,8 +211,11 @@ button, a { -webkit-tap-highlight-color: transparent; }
 
 .nav-item.active { color: var(--primary); }
 .nav-icon { width: 22px; height: 22px; }
+.nav-item[data-route="rewards"] { grid-column: 3; }
 
 .nav-action {
+  grid-column: 2;
+  grid-row: 1;
   width: 56px;
   height: 56px;
   display: grid;
@@ -245,8 +256,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
   margin: 0 0 18px;
   padding: 24px;
   border-radius: 22px;
-  background: var(--primary);
-  color: white;
+  background: var(--surface);
+  color: var(--text);
   font-size: 23px;
   line-height: 1.2;
   font-weight: 800;
@@ -276,13 +287,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .detail-row strong { text-align: right; }
 
 .complete-bar {
-  position: fixed;
   z-index: 19;
-  left: 50%;
-  bottom: 76px;
-  width: 390px;
-  max-width: 100%;
-  padding: 10px 20px;
+  width:100%;
   background: var(--background);
 }
 

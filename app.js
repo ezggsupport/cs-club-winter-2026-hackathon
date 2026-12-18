@@ -33,7 +33,7 @@ const SAMPLE_STRUCTURED_DATA = {
   difficulty: "Medium",
   estimatedMinutes: 45,
   points: 45,
-  motivation: "Start small. Finish strong."
+  motivation: "Life is too short to waste it."
 };
 
 function read(key, fallback) {
@@ -180,8 +180,8 @@ function renderHome() {
         <span class="pill points"><i data-lucide="star"></i> ${task.points} points</span>
       </div>
       <div class="card-actions">
-        <a class="button primary" href="#task/${encodeURIComponent(task.id)}">Open task</a>
-        <a class="button secondary" href="#tasks">View all tasks</a>
+        <button class="button primary" onclick="location.href = '#task/${encodeURIComponent(task.id)}'">Open task</button>
+        <button class="button secondary" onclick="location.href = '#tasks'">View all tasks</button>
       </div>
     </article>`;
   refreshIcons();
@@ -212,7 +212,7 @@ function showSpin() {
       difficulty: "Easy",
       estimatedMinutes: 15,
       points: 15,
-      motivation: "One quick win can change the whole day.",
+      motivation: "Life is too short to waste it.",
       status: "pending",
       createdAt: new Date().toISOString()
     });
