@@ -285,12 +285,37 @@ function completeTask(id) {
   location.hash = "home";
 
   setTimeout(() => {
-    const burst = document.createElement("div");
-    burst.className = "points-burst";
-    burst.textContent = `+${task.points}`;
-    document.body.appendChild(burst);
-    burst.classList.add("show");
-    setTimeout(() => burst.remove(), 1200);
+    if (location.hash !== "#home") return;
+
+    const confetti = document.createElement("img");
+    confetti.className = "confetti-burst";
+    confetti.alt = "";
+    confetti.setAttribute("aria-hidden", "true");
+
+    const credit = document.createElement("a");
+    credit.className = "confetti-credit";
+    credit.href = "https://commons.wikimedia.org/wiki/File:Wikipedia20_animated_Confetti.gif";
+    credit.target = "_blank";
+    credit.rel = "noopener noreferrer";
+    credit.textContent = "Confetti: Wikimedia Deutschland, Kunal Sen & Tisha Pillai · CC BY-SA 4.0";
+
+    const removeConfetti = () => {
+      confetti.remove();
+      credit.remove();
+    };
+
+    confetti.addEventListener("load", () => {
+      confetti.classList.add("show");
+      credit.classList.add("show");
+      setTimeout(removeConfetti, 3000);
+    }, { once: true });
+    confetti.addEventListener("error", () => {
+      removeConfetti();
+      announce("Confetti animation could not be loaded");
+    }, { once: true });
+
+    document.body.append(confetti, credit);
+    confetti.src = "https://upload.wikimedia.org/wikipedia/commons/f/fd/Wikipedia20_animated_Confetti.gif";
   }, 180);
 }
 
